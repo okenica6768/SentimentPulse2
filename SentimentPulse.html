@@ -1,0 +1,1527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentimentPulse - AI Stock & Crypto Analysis</title>
+    <meta name="description" content="AI-powered sentiment analysis and price predictions for stocks and cryptocurrency. Real-time monitoring with smart notifications.">
+    <link rel="icon" href="https://lumi.new/lumi.ing/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Tailwind CSS Reset and Base Styles */
+        *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+        ::before, ::after { --tw-content: ''; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; -moz-tab-size: 4; tab-size: 4; font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; font-feature-settings: normal; font-variation-settings: normal; }
+        body { margin: 0; line-height: inherit; }
+        hr { height: 0; color: inherit; border-top-width: 1px; }
+        abbr:where([title]) { text-decoration: underline dotted; }
+        h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+        a { color: inherit; text-decoration: inherit; }
+        b, strong { font-weight: bolder; }
+        code, kbd, samp, pre { font-family: ui-monospace, SFMono-Regular, "Consolas", "Liberation Mono", "Menlo", monospace; font-size: 1em; }
+        small { font-size: 80%; }
+        sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+        sub { bottom: -0.25em; }
+        sup { top: -0.5em; }
+        table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+        button, input, optgroup, select, textarea { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+        button, select { text-transform: none; }
+        button, [type='button'], [type='reset'], [type='submit'] { -webkit-appearance: button; background-color: transparent; background-image: none; }
+        :-moz-focusring { outline: auto; }
+        :-moz-ui-invalid { box-shadow: none; }
+        progress { vertical-align: baseline; }
+        ::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+        [type='search'] { -webkit-appearance: textfield; outline-offset: -2px; }
+        ::-webkit-search-decoration { -webkit-appearance: none; }
+        ::-webkit-file-upload-button { -webkit-appearance: button; font: inherit; }
+        summary { display: list-item; }
+        blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre { margin: 0; }
+        fieldset { margin: 0; padding: 0; }
+        legend { padding: 0; }
+        ol, ul, menu { list-style: none; margin: 0; padding: 0; }
+        dialog { padding: 0; }
+        textarea { resize: vertical; }
+        input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
+        button, [role="button"] { cursor: pointer; }
+        :disabled { cursor: default; }
+        img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; }
+        img, video { max-width: 100%; height: auto; }
+        [hidden] { display: none; }
+
+        /* Custom CSS Variables */
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-blue-hover: #2563eb;
+            --green-500: #10b981;
+            --red-500: #ef4444;
+            --yellow-500: #f59e0b;
+            --purple-500: #8b5cf6;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+
+        /* Dark Theme Variables */
+        .dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border-color: #334155;
+            --accent-color: #3b82f6;
+        }
+
+        /* Light Theme Variables */
+        .light {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #3b82f6;
+        }
+
+        /* Base Styles */
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Utility Classes */
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+        .block { display: block; }
+        .inline-block { display: inline-block; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-end { justify-content: flex-end; }
+        .space-x-2 > * + * { margin-left: 0.5rem; }
+        .space-x-3 > * + * { margin-left: 0.75rem; }
+        .space-x-4 > * + * { margin-left: 1rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .w-full { width: 100%; }
+        .w-16 { width: 4rem; }
+        .w-8 { width: 2rem; }
+        .w-6 { width: 1.5rem; }
+        .w-5 { width: 1.25rem; }
+        .w-4 { width: 1rem; }
+        .h-full { height: 100%; }
+        .h-16 { height: 4rem; }
+        .h-8 { height: 2rem; }
+        .h-6 { height: 1.5rem; }
+        .h-5 { height: 1.25rem; }
+        .h-4 { height: 1rem; }
+        .h-2 { height: 0.5rem; }
+        .h-screen { height: 100vh; }
+        .min-h-screen { min-height: 100vh; }
+        .max-w-6xl { max-width: 72rem; }
+        .max-w-4xl { max-width: 56rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-md { max-width: 28rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .p-2 { padding: 0.5rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-16 { padding-top: 4rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mr-2 { margin-right: 0.5rem; }
+        .mr-3 { margin-right: 0.75rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .rounded { border-radius: 0.25rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border-width: 1px; }
+        .border-2 { border-width: 2px; }
+        .shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+        .transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-300 { transition-duration: 300ms; }
+        .cursor-pointer { cursor: pointer; }
+        .select-none { user-select: none; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-x-auto { overflow-x: auto; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .top-0 { top: 0px; }
+        .right-0 { right: 0px; }
+        .bottom-0 { bottom: 0px; }
+        .left-0 { left: 0px; }
+        .inset-0 { top: 0px; right: 0px; bottom: 0px; left: 0px; }
+        .z-50 { z-index: 50; }
+        .z-10 { z-index: 10; }
+        .opacity-50 { opacity: 0.5; }
+        .opacity-0 { opacity: 0; }
+        .opacity-100 { opacity: 1; }
+        .transform { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+        .scale-95 { --tw-scale-x: .95; --tw-scale-y: .95; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+        .scale-100 { --tw-scale-x: 1; --tw-scale-y: 1; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+        .-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+        .top-1\/2 { top: 50%; }
+        .right-3 { right: 0.75rem; }
+
+        /* Theme-specific colors */
+        .bg-primary { background-color: var(--bg-primary); }
+        .bg-secondary { background-color: var(--bg-secondary); }
+        .bg-tertiary { background-color: var(--bg-tertiary); }
+        .text-primary { color: var(--text-primary); }
+        .text-secondary { color: var(--text-secondary); }
+        .text-muted { color: var(--text-muted); }
+        .border-color { border-color: var(--border-color); }
+        .accent-color { color: var(--accent-color); }
+        .bg-accent { background-color: var(--accent-color); }
+
+        /* Component-specific styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-blue-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .btn-success {
+            background-color: var(--green-500);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--red-500);
+            color: white;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            transition: border-color 0.15s ease;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .modal-content {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 0.5rem;
+            background-color: var(--bg-tertiary);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 9999px;
+        }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .md\:flex { display: flex; }
+            .md\:hidden { display: none; }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+
+        /* Animation classes */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes pulse {
+            50% { opacity: .5; }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Toast styles */
+        .toast {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            z-index: 100;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-success {
+            border-left: 4px solid var(--green-500);
+        }
+
+        .toast-error {
+            border-left: 4px solid var(--red-500);
+        }
+
+        .toast-warning {
+            border-left: 4px solid var(--yellow-500);
+        }
+
+        /* Asset card styles */
+        .asset-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .asset-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        .sentiment-positive { color: var(--green-500); }
+        .sentiment-negative { color: var(--red-500); }
+        .sentiment-neutral { color: var(--yellow-500); }
+
+        .bg-green-500 { background-color: var(--green-500); }
+        .bg-red-500 { background-color: var(--red-500); }
+        .bg-yellow-500 { background-color: var(--yellow-500); }
+        .bg-blue-500 { background-color: var(--primary-blue); }
+        .bg-purple-500 { background-color: var(--purple-500); }
+
+        .text-green-400 { color: #4ade80; }
+        .text-red-400 { color: #f87171; }
+        .text-yellow-400 { color: #facc15; }
+        .text-blue-400 { color: #60a5fa; }
+        .text-purple-400 { color: #a78bfa; }
+
+        /* Responsive design */
+        .container {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container { max-width: 640px; }
+        }
+
+        @media (min-width: 768px) {
+            .container { max-width: 768px; }
+        }
+
+        @media (min-width: 1024px) {
+            .container { max-width: 1024px; }
+        }
+
+        @media (min-width: 1280px) {
+            .container { max-width: 1280px; }
+        }
+
+        /* Focus styles for accessibility */
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+        .focus\:ring-blue-500:focus { --tw-ring-color: #3b82f6; }
+
+        /* Disabled styles */
+        .disabled\:opacity-50:disabled { opacity: 0.5; }
+        .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+    </style>
+</head>
+<body class="dark">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">SP</span>
+                </div>
+                <h1 class="text-xl font-bold text-primary">SentimentPulse</h1>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-6">
+                <button onclick="showPage('dashboard')" class="nav-link text-secondary hover:text-primary transition-colors">Dashboard</button>
+                <button onclick="showPage('analysis')" class="nav-link text-secondary hover:text-primary transition-colors">Analysis</button>
+                <button onclick="showPage('alerts')" class="nav-link text-secondary hover:text-primary transition-colors">Alerts</button>
+                <button onclick="showPage('subscription')" class="nav-link text-secondary hover:text-primary transition-colors">Subscription</button>
+                <button onclick="showPage('settings')" class="nav-link text-secondary hover:text-primary transition-colors">Settings</button>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleTheme()" class="btn btn-secondary">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <button id="auth-btn" onclick="toggleAuth()" class="btn btn-primary">
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16 min-h-screen bg-primary">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page-content">
+            <div class="container py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-primary mb-4">Market Sentiment Dashboard</h2>
+                    <p class="text-secondary">Track real-time sentiment and predictions for your favorite assets</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="card text-center">
+                        <h3 class="text-2xl font-bold text-primary mb-2">12</h3>
+                        <p class="text-secondary">Total Assets</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 class="text-2xl font-bold text-green-400 mb-2">8</h3>
+                        <p class="text-secondary">Positive Signals</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 class="text-2xl font-bold text-blue-400 mb-2">76%</h3>
+                        <p class="text-secondary">Average Confidence</p>
+                    </div>
+                </div>
+
+                <!-- Add Asset Button -->
+                <div class="text-center mb-8">
+                    <button onclick="showSearchModal()" class="btn btn-primary">
+                        <span class="mr-2">+</span>
+                        Add Asset
+                    </button>
+                </div>
+
+                <!-- Asset Grid -->
+                <div id="asset-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Assets will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Page -->
+        <div id="analysis-page" class="page-content hidden">
+            <div class="container py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-primary mb-4">Sentiment Analysis</h2>
+                    <p class="text-secondary">Deep dive into market sentiment and AI predictions</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <!-- Asset Selector -->
+                    <div class="card mb-6">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Select Asset</h3>
+                        <select id="analysis-asset-select" class="input" onchange="loadAnalysis()">
+                            <option value="">Choose an asset to analyze...</option>
+                        </select>
+                    </div>
+
+                    <!-- Analysis Content -->
+                    <div id="analysis-content" class="hidden">
+                        <!-- Sentiment Overview -->
+                        <div class="card mb-6">
+                            <h3 class="text-xl font-semibold text-primary mb-4">Sentiment Overview</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold sentiment-positive mb-2">Bullish</div>
+                                    <p class="text-sm text-secondary">24h Sentiment</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-blue-400 mb-2">78%</div>
+                                    <p class="text-sm text-secondary">Confidence</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-green-400 mb-2">+12.5%</div>
+                                    <p class="text-sm text-secondary">Predicted Growth</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Reasoning -->
+                        <div class="card mb-6">
+                            <h3 class="text-xl font-semibold text-primary mb-4">AI Analysis Reasoning</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-medium text-green-400 mb-2">Bullish Factors</h4>
+                                    <ul class="space-y-2 text-sm text-secondary">
+                                        <li>• Strong upward momentum with significant price gains</li>
+                                        <li>• Overwhelmingly positive market sentiment from multiple sources</li>
+                                        <li>• High trading activity shows strong market interest</li>
+                                        <li>• Positive social media buzz and community sentiment</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-red-400 mb-2">Bearish Factors</h4>
+                                    <ul class="space-y-2 text-sm text-secondary">
+                                        <li>• Overbought condition suggests potential price correction</li>
+                                        <li>• High volatility indicates increased risk</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Indicators -->
+                        <div class="card">
+                            <h3 class="text-xl font-semibold text-primary mb-4">Technical Indicators</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex justify-between">
+                                    <span class="text-secondary">RSI (14)</span>
+                                    <span class="text-yellow-400">72.3 (Overbought)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-secondary">MACD</span>
+                                    <span class="text-green-400">Bullish</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-secondary">Moving Average (50)</span>
+                                    <span class="text-green-400">Above</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-secondary">Volume</span>
+                                    <span class="text-green-400">High</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Page -->
+        <div id="alerts-page" class="page-content hidden">
+            <div class="container py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-primary mb-4">Smart Alerts</h2>
+                    <p class="text-secondary">Configure intelligent notifications for your portfolio</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <!-- Create Alert -->
+                    <div class="card mb-6">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Create New Alert</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-secondary mb-2">Asset</label>
+                                <select class="input">
+                                    <option>Bitcoin (BTC)</option>
+                                    <option>Ethereum (ETH)</option>
+                                    <option>Apple (AAPL)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-secondary mb-2">Alert Type</label>
+                                <select class="input">
+                                    <option>Price Change</option>
+                                    <option>Sentiment Change</option>
+                                    <option>Volume Spike</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button class="btn btn-primary">Create Alert</button>
+                        </div>
+                    </div>
+
+                    <!-- Active Alerts -->
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Active Alerts</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-tertiary rounded-lg">
+                                <div>
+                                    <div class="font-medium text-primary">Bitcoin Price Alert</div>
+                                    <div class="text-sm text-secondary">Notify when BTC drops below $40,000</div>
+                                </div>
+                                <button class="btn btn-danger text-sm">Delete</button>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-tertiary rounded-lg">
+                                <div>
+                                    <div class="font-medium text-primary">Ethereum Sentiment Alert</div>
+                                    <div class="text-sm text-secondary">Notify when sentiment becomes bearish</div>
+                                </div>
+                                <button class="btn btn-danger text-sm">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Page -->
+        <div id="subscription-page" class="page-content hidden">
+            <div class="container py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-primary mb-4">Choose Your Plan</h2>
+                    <p class="text-secondary">Unlock the full power of AI-driven market sentiment analysis</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <!-- Free Plan -->
+                    <div class="card border-2 border-gray-600">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold text-primary mb-2">Free</h3>
+                            <div class="text-3xl font-bold text-primary mb-4">$0<span class="text-sm text-secondary">/month</span></div>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Track up to 3 assets
+                            </li>
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Basic sentiment analysis
+                            </li>
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Daily updates
+                            </li>
+                        </ul>
+                        <button class="btn btn-secondary w-full">Current Plan</button>
+                    </div>
+
+                    <!-- Pro Plan -->
+                    <div class="card border-2 border-blue-500">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold text-primary mb-2">Pro</h3>
+                            <div class="text-3xl font-bold text-primary mb-4">$29<span class="text-sm text-secondary">/month</span></div>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Track unlimited assets
+                            </li>
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Advanced AI analysis
+                            </li>
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Real-time alerts
+                            </li>
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Priority support
+                            </li>
+                        </ul>
+                        <button class="btn btn-primary w-full">Upgrade Now</button>
+                    </div>
+
+                    <!-- Enterprise Plan -->
+                    <div class="card border-2 border-purple-500">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold text-primary mb-2">Enterprise</h3>
+                            <div class="text-3xl font-bold text-primary mb-4">$99<span class="text-sm text-secondary">/month</span></div>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Everything in Pro
+                            </li>
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                API access
+                            </li>
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Custom integrations
+                            </li>
+                            <li class="flex items-center text-secondary">
+                                <span class="text-green-400 mr-2">✓</span>
+                                Dedicated support
+                            </li>
+                        </ul>
+                        <button class="btn btn-primary w-full">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settings-page" class="page-content hidden">
+            <div class="container py-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-primary mb-4">Settings</h2>
+                    <p class="text-secondary">Manage your account preferences and application settings</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Appearance Settings -->
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Appearance</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-secondary mb-2">Theme</label>
+                                <div class="flex space-x-4">
+                                    <button onclick="setTheme('light')" class="btn btn-secondary">Light Mode</button>
+                                    <button onclick="setTheme('dark')" class="btn btn-secondary">Dark Mode</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Management -->
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Password Security</h3>
+                        <button onclick="showPasswordModal()" class="btn btn-primary">Change Password</button>
+                    </div>
+
+                    <!-- AI Transparency -->
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-primary mb-4">AI Transparency</h3>
+                        <p class="text-secondary mb-4">Learn about the AI models powering your predictions</p>
+                        <button onclick="showAITransparencyModal()" class="btn btn-primary">View AI Details</button>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Notifications</h3>
+                        <div class="space-y-4">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-3" checked>
+                                <span class="text-secondary">Email notifications</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-3">
+                                <span class="text-secondary">Push notifications</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="modal hidden">
+        <div class="modal-content max-w-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-primary">Search Assets</h3>
+                <button onclick="hideSearchModal()" class="text-secondary hover:text-primary text-2xl">&times;</button>
+            </div>
+            
+            <div class="mb-6">
+                <input type="text" placeholder="Search for stocks, crypto, or indices..." class="input" id="search-input" oninput="searchAssets()">
+            </div>
+
+            <div class="mb-6">
+                <h4 class="font-medium text-secondary mb-3">Popular Assets</h4>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="addAsset('BTC')" class="asset-card text-left">
+                        <div class="font-medium text-primary">Bitcoin</div>
+                        <div class="text-sm text-secondary">BTC</div>
+                    </button>
+                    <button onclick="addAsset('ETH')" class="asset-card text-left">
+                        <div class="font-medium text-primary">Ethereum</div>
+                        <div class="text-sm text-secondary">ETH</div>
+                    </button>
+                    <button onclick="addAsset('AAPL')" class="asset-card text-left">
+                        <div class="font-medium text-primary">Apple</div>
+                        <div class="text-sm text-secondary">AAPL</div>
+                    </button>
+                    <button onclick="addAsset('TSLA')" class="asset-card text-left">
+                        <div class="font-medium text-primary">Tesla</div>
+                        <div class="text-sm text-secondary">TSLA</div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="search-results" class="space-y-2">
+                <!-- Search results will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Change Modal -->
+    <div id="password-modal" class="modal hidden">
+        <div class="modal-content max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-primary">Change Password</h3>
+                <button onclick="hidePasswordModal()" class="text-secondary hover:text-primary text-2xl">&times;</button>
+            </div>
+            
+            <form onsubmit="changePassword(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-secondary mb-2">Current Password</label>
+                    <input type="password" id="current-password" class="input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-secondary mb-2">New Password</label>
+                    <input type="password" id="new-password" class="input" oninput="checkPasswordStrength()" required>
+                    <div id="password-strength" class="mt-2">
+                        <div class="progress-bar">
+                            <div id="strength-fill" class="progress-fill bg-red-500" style="width: 0%"></div>
+                        </div>
+                        <div id="strength-text" class="text-sm text-secondary mt-1">Password strength: Weak</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-secondary mb-2">Confirm New Password</label>
+                    <input type="password" id="confirm-password" class="input" required>
+                </div>
+                
+                <div class="flex space-x-3 mt-6">
+                    <button type="submit" class="btn btn-primary flex-1">Change Password</button>
+                    <button type="button" onclick="hidePasswordModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Transparency Modal -->
+    <div id="ai-transparency-modal" class="modal hidden">
+        <div class="modal-content max-w-4xl">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-primary">AI Model Transparency</h3>
+                <button onclick="hideAITransparencyModal()" class="text-secondary hover:text-primary text-2xl">&times;</button>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Model Overview -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-tertiary rounded-lg p-6">
+                        <h4 class="text-lg font-semibold text-primary mb-4">Primary AI System</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-secondary text-sm">Model Name</label>
+                                <p class="text-primary font-medium">SentimentPulse Ensemble v2.1</p>
+                            </div>
+                            <div>
+                                <label class="text-secondary text-sm">Type</label>
+                                <p class="text-primary font-medium">Ensemble Learning</p>
+                            </div>
+                            <div>
+                                <label class="text-secondary text-sm">Last Updated</label>
+                                <p class="text-primary font-medium">2024-01-15</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-tertiary rounded-lg p-6">
+                        <h4 class="text-lg font-semibold text-primary mb-4">Model Accuracy</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-secondary text-sm">Overall Accuracy</label>
+                                <div class="flex items-center space-x-2">
+                                    <div class="flex-1 progress-bar">
+                                        <div class="progress-fill bg-green-500" style="width: 73%"></div>
+                                    </div>
+                                    <span class="text-primary font-medium">73%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-secondary text-sm">Directional Accuracy</label>
+                                <p class="text-primary font-medium">76.8%</p>
+                            </div>
+                            <div>
+                                <label class="text-secondary text-sm">Confidence Threshold</label>
+                                <p class="text-primary font-medium">65%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Component Breakdown -->
+                <div class="bg-tertiary rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-primary mb-4">AI Components & Weights</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-secondary rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-primary font-medium">Sentiment Analysis</span>
+                                <span class="text-blue-400 font-bold">35%</span>
+                            </div>
+                            <p class="text-secondary text-sm">News and social media sentiment</p>
+                            <div class="mt-2 progress-bar">
+                                <div class="progress-fill bg-blue-500" style="width: 35%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-primary font-medium">Technical Analysis</span>
+                                <span class="text-blue-400 font-bold">30%</span>
+                            </div>
+                            <p class="text-secondary text-sm">Price patterns and indicators</p>
+                            <div class="mt-2 progress-bar">
+                                <div class="progress-fill bg-blue-500" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-primary font-medium">Volume Analysis</span>
+                                <span class="text-blue-400 font-bold">20%</span>
+                            </div>
+                            <p class="text-secondary text-sm">Trading volume patterns</p>
+                            <div class="mt-2 progress-bar">
+                                <div class="progress-fill bg-blue-500" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-primary font-medium">Social Signals</span>
+                                <span class="text-blue-400 font-bold">15%</span>
+                            </div>
+                            <p class="text-secondary text-sm">Community engagement metrics</p>
+                            <div class="mt-2 progress-bar">
+                                <div class="progress-fill bg-blue-500" style="width: 15%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Sources -->
+                <div class="bg-tertiary rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-primary mb-4">Reliable Data Sources</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                            <div>
+                                <span class="text-primary font-medium">CoinGecko</span>
+                                <p class="text-secondary text-sm">Cryptocurrency data</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-green-400 font-medium">98.5%</span>
+                                <p class="text-secondary text-sm">reliable</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                            <div>
+                                <span class="text-primary font-medium">Alpha Vantage</span>
+                                <p class="text-secondary text-sm">Stock market data</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-green-400 font-medium">96.8%</span>
+                                <p class="text-secondary text-sm">reliable</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                            <div>
+                                <span class="text-primary font-medium">Reuters</span>
+                                <p class="text-secondary text-sm">Financial news</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-green-400 font-medium">95.2%</span>
+                                <p class="text-secondary text-sm">reliable</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                            <div>
+                                <span class="text-primary font-medium">Bloomberg</span>
+                                <p class="text-secondary text-sm">Market analysis</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-green-400 font-medium">94.7%</span>
+                                <p class="text-secondary text-sm">reliable</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Limitations -->
+                <div class="bg-red-500 bg-opacity-10 border border-red-500 border-opacity-20 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-primary mb-4">Important Disclaimers</h4>
+                    <div class="space-y-3 text-secondary">
+                        <p><strong class="text-red-400">Not Financial Advice:</strong> All predictions and analysis are for informational purposes only.</p>
+                        <p><strong class="text-red-400">Past Performance:</strong> Historical accuracy does not guarantee future results.</p>
+                        <p><strong class="text-red-400">Risk Warning:</strong> All investments carry risk of loss. Never invest more than you can afford to lose.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        // Global state
+        let currentPage = 'dashboard';
+        let isAuthenticated = false;
+        let currentTheme = 'dark';
+        let trackedAssets = [];
+
+        // Sample asset data
+        const sampleAssets = [
+            {
+                symbol: 'BTC',
+                name: 'Bitcoin',
+                price: 42150.23,
+                change: 5.2,
+                sentiment: 'bullish',
+                confidence: 78,
+                prediction: 12.5
+            },
+            {
+                symbol: 'ETH',
+                name: 'Ethereum',
+                price: 2650.45,
+                change: -2.1,
+                sentiment: 'neutral',
+                confidence: 65,
+                prediction: -1.2
+            },
+            {
+                symbol: 'AAPL',
+                name: 'Apple Inc.',
+                price: 185.92,
+                change: 1.8,
+                sentiment: 'bullish',
+                confidence: 82,
+                prediction: 8.3
+            },
+            {
+                symbol: 'TSLA',
+                name: 'Tesla Inc.',
+                price: 248.73,
+                change: -3.5,
+                sentiment: 'bearish',
+                confidence: 71,
+                prediction: -5.7
+            },
+            {
+                symbol: 'GOOGL',
+                name: 'Alphabet Inc.',
+                price: 142.56,
+                change: 2.3,
+                sentiment: 'bullish',
+                confidence: 75,
+                prediction: 6.8
+            },
+            {
+                symbol: 'MSFT',
+                name: 'Microsoft Corp.',
+                price: 378.85,
+                change: 1.2,
+                sentiment: 'bullish',
+                confidence: 79,
+                prediction: 4.5
+            }
+        ];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTrackedAssets();
+            updateAssetGrid();
+            updateAnalysisAssetSelect();
+            setTheme(localStorage.getItem('theme') || 'dark');
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            currentPage = pageId;
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-blue-400');
+                link.classList.add('text-secondary');
+            });
+        }
+
+        // Theme management
+        function toggleTheme() {
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.body.className = theme;
+            localStorage.setItem('theme', theme);
+            
+            const themeIcon = document.getElementById('theme-icon');
+            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Authentication
+        function toggleAuth() {
+            if (isAuthenticated) {
+                signOut();
+            } else {
+                signIn();
+            }
+        }
+
+        function signIn() {
+            // Simulate sign in
+            isAuthenticated = true;
+            document.getElementById('auth-btn').textContent = 'Sign Out';
+            showToast('Successfully signed in', 'success');
+        }
+
+        function signOut() {
+            isAuthenticated = false;
+            document.getElementById('auth-btn').textContent = 'Sign In';
+            showToast('Successfully signed out', 'success');
+        }
+
+        // Asset management
+        function loadTrackedAssets() {
+            const saved = localStorage.getItem('trackedAssets');
+            if (saved) {
+                trackedAssets = JSON.parse(saved);
+            } else {
+                // Default tracked assets
+                trackedAssets = ['BTC', 'ETH', 'AAPL'];
+                saveTrackedAssets();
+            }
+        }
+
+        function saveTrackedAssets() {
+            localStorage.setItem('trackedAssets', JSON.stringify(trackedAssets));
+        }
+
+        function addAsset(symbol) {
+            if (!trackedAssets.includes(symbol)) {
+                trackedAssets.push(symbol);
+                saveTrackedAssets();
+                updateAssetGrid();
+                updateAnalysisAssetSelect();
+                showToast(`Added ${symbol} to your portfolio`, 'success');
+            }
+            hideSearchModal();
+        }
+
+        function removeAsset(symbol) {
+            trackedAssets = trackedAssets.filter(s => s !== symbol);
+            saveTrackedAssets();
+            updateAssetGrid();
+            updateAnalysisAssetSelect();
+            showToast(`Removed ${symbol} from your portfolio`, 'success');
+        }
+
+        function updateAssetGrid() {
+            const grid = document.getElementById('asset-grid');
+            const tracked = sampleAssets.filter(asset => trackedAssets.includes(asset.symbol));
+            
+            grid.innerHTML = tracked.map(asset => `
+                <div class="asset-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold">${asset.symbol.slice(0, 2)}</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-primary">${asset.name}</h3>
+                                <p class="text-sm text-secondary">${asset.symbol}</p>
+                            </div>
+                        </div>
+                        <button onclick="removeAsset('${asset.symbol}')" class="text-red-400 hover:text-red-300">
+                            <span class="text-lg">&times;</span>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <div class="text-2xl font-bold text-primary">$${asset.price.toLocaleString()}</div>
+                            <div class="text-sm ${asset.change >= 0 ? 'text-green-400' : 'text-red-400'}">
+                                ${asset.change >= 0 ? '+' : ''}${asset.change}%
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm text-secondary">Sentiment</div>
+                            <div class="font-medium sentiment-${asset.sentiment === 'bullish' ? 'positive' : asset.sentiment === 'bearish' ? 'negative' : 'neutral'}">
+                                ${asset.sentiment.charAt(0).toUpperCase() + asset.sentiment.slice(1)}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-secondary">Confidence</span>
+                            <span class="text-primary">${asset.confidence}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-blue-500" style="width: ${asset.confidence}%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between text-sm">
+                            <span class="text-secondary">Prediction</span>
+                            <span class="${asset.prediction >= 0 ? 'text-green-400' : 'text-red-400'}">
+                                ${asset.prediction >= 0 ? '+' : ''}${asset.prediction}%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateAnalysisAssetSelect() {
+            const select = document.getElementById('analysis-asset-select');
+            const tracked = sampleAssets.filter(asset => trackedAssets.includes(asset.symbol));
+            
+            select.innerHTML = '<option value="">Choose an asset to analyze...</option>' +
+                tracked.map(asset => `<option value="${asset.symbol}">${asset.name} (${asset.symbol})</option>`).join('');
+        }
+
+        function loadAnalysis() {
+            const select = document.getElementById('analysis-asset-select');
+            const content = document.getElementById('analysis-content');
+            
+            if (select.value) {
+                content.classList.remove('hidden');
+            } else {
+                content.classList.add('hidden');
+            }
+        }
+
+        // Modal management
+        function showSearchModal() {
+            document.getElementById('search-modal').classList.remove('hidden');
+        }
+
+        function hideSearchModal() {
+            document.getElementById('search-modal').classList.add('hidden');
+        }
+
+        function showPasswordModal() {
+            if (!isAuthenticated) {
+                showToast('Please sign in to change your password', 'error');
+                return;
+            }
+            document.getElementById('password-modal').classList.remove('hidden');
+        }
+
+        function hidePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+            // Reset form
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            resetPasswordStrength();
+        }
+
+        function showAITransparencyModal() {
+            document.getElementById('ai-transparency-modal').classList.remove('hidden');
+        }
+
+        function hideAITransparencyModal() {
+            document.getElementById('ai-transparency-modal').classList.add('hidden');
+        }
+
+        // Password management
+        function checkPasswordStrength() {
+            const password = document.getElementById('new-password').value;
+            const strengthFill = document.getElementById('strength-fill');
+            const strengthText = document.getElementById('strength-text');
+            
+            let score = 0;
+            let feedback = 'Weak';
+            let color = 'bg-red-500';
+            
+            // Length check
+            if (password.length >= 8) score += 25;
+            if (password.length >= 12) score += 10;
+            
+            // Character type checks
+            if (/[a-z]/.test(password)) score += 15;
+            if (/[A-Z]/.test(password)) score += 15;
+            if (/\d/.test(password)) score += 20;
+            if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) score += 15;
+            
+            // Determine strength
+            if (score >= 80) {
+                feedback = 'Strong';
+                color = 'bg-green-500';
+            } else if (score >= 60) {
+                feedback = 'Good';
+                color = 'bg-blue-500';
+            } else if (score >= 40) {
+                feedback = 'Fair';
+                color = 'bg-yellow-500';
+            }
+            
+            strengthFill.style.width = `${Math.min(score, 100)}%`;
+            strengthFill.className = `progress-fill ${color}`;
+            strengthText.textContent = `Password strength: ${feedback}`;
+        }
+
+        function resetPasswordStrength() {
+            const strengthFill = document.getElementById('strength-fill');
+            const strengthText = document.getElementById('strength-text');
+            
+            strengthFill.style.width = '0%';
+            strengthFill.className = 'progress-fill bg-red-500';
+            strengthText.textContent = 'Password strength: Weak';
+        }
+
+        function changePassword(event) {
+            event.preventDefault();
+            
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Validation
+            if (!currentPassword) {
+                showToast('Current password is required', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                showToast('New password must be at least 8 characters', 'error');
+                return;
+            }
+            
+            // Simulate password change
+            setTimeout(() => {
+                showToast('Password changed successfully!', 'success');
+                hidePasswordModal();
+            }, 1000);
+        }
+
+        // Search functionality
+        function searchAssets() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const results = document.getElementById('search-results');
+            
+            if (query.length < 2) {
+                results.innerHTML = '';
+                return;
+            }
+            
+            const filtered = sampleAssets.filter(asset => 
+                asset.name.toLowerCase().includes(query) || 
+                asset.symbol.toLowerCase().includes(query)
+            );
+            
+            results.innerHTML = filtered.map(asset => `
+                <button onclick="addAsset('${asset.symbol}')" class="asset-card text-left w-full">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="font-medium text-primary">${asset.name}</div>
+                            <div class="text-sm text-secondary">${asset.symbol}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-medium text-primary">$${asset.price.toLocaleString()}</div>
+                            <div class="text-sm ${asset.change >= 0 ? 'text-green-400' : 'text-red-400'}">
+                                ${asset.change >= 0 ? '+' : ''}${asset.change}%
+                            </div>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // Toast notifications
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-lg">&times;</button>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Show toast
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.add('hidden');
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                // Close any open modals
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.add('hidden');
+                });
+            }
+        });
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Update asset prices with small random changes
+            sampleAssets.forEach(asset => {
+                const change = (Math.random() - 0.5) * 2; // -1% to +1%
+                asset.price *= (1 + change / 100);
+                asset.change += change * 0.1; // Smaller change accumulation
+            });
+            
+            if (currentPage === 'dashboard') {
+                updateAssetGrid();
+            }
+        }, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>
